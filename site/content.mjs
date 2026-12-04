@@ -149,7 +149,9 @@ export function content(brand, year) {
             '[DOLDURULACAK: sıralama kayıtlarının ve e-postaların saklama süresi]',
           ]]] : []),
           ['Bu sitenin barındırılması', [
-            `[DOLDURULACAK: barındırma sağlayıcısı, sunucu konumu, erişim günlükleri${ranking ? ', yurt dışına aktarım' : ''}]`,
+            'Bu site Hetzner Online GmbH\'nin Almanya\'daki sunucularında barındırılır.',
+            'Barındırma altyapısı, her web sitesinde olduğu gibi standart erişim günlüğü (IP adresi, zaman, istenen sayfa) tutabilir. Bu günlükleri ziyaretçi analizi için kullanmayız.',
+            ...(ranking ? ['[DOLDURULACAK: sıralama verisinin yurt dışına aktarımı]'] : []),
           ]],
           ...(ranking ? [['Silme', [
             'Sıralama kaydın, gönderimde kullanılan kayıt kimliğiyle silinir. E-postanı da istediğin zaman sildirebilirsin.',
@@ -295,7 +297,9 @@ export function content(brand, year) {
             '[TO FILL: retention period for ranking entries and emails]',
           ]]] : []),
           ['How this site is hosted', [
-            `[TO FILL: hosting provider, server location, access logs${ranking ? ', international transfers' : ''}]`,
+            'This site is hosted on servers of Hetzner Online GmbH in Germany.',
+            'Like any website, the hosting infrastructure may keep standard access logs (IP address, time, requested page). We do not use these logs for visitor analytics.',
+            ...(ranking ? ['[TO FILL: international transfers of ranking data]'] : []),
           ]],
           ...(ranking ? [['Deleting', [
             'Your ranking entry is deleted using the entry ID it was sent with. You can also have your email deleted at any time.',
