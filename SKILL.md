@@ -47,15 +47,9 @@ It reads every source it finds and tells one story from all of them. A tool that
    - If it exits saying there's no history, none of the tools has history for that year on this computer. If they mostly use the Claude app, walk them through the export: on claude.ai or Claude Desktop, Settings > Privacy > Export data. Anthropic emails a download link that expires after 24 hours and isn't available from the phone apps. On Team and Enterprise plans an owner may have to allow it. Then run again with `--chat`.
    - If it says it couldn't read the export, it still builds from the other sources. Tell them what failed.
 
-4. Read the JSON written next to the page (`ai-wrapped-<year>.json`) and give them a short teaser in their language, without spoiling the reveals: their hours, which tools it found, and that a personality is waiting at the end. Don't reveal the top model, the personality, the value or the rank. Then give the page path and tell them to turn the sound on and tap through.
+4. Read the JSON written next to the page (`ai-wrapped-<year>.json`) and give them a short teaser in their language, without spoiling the reveals: their hours, which tools it found, and that a personality is waiting at the end. Don't reveal the top model, the personality, the value or the top percent. Then give the page path and tell them to turn the sound on and tap through.
 
 5. If `coverage.partial` is true in the JSON, tell them in one line: Claude Code deletes sessions older than 30 days by default, so the Claude Code part of their Wrapped starts on `coverage.codeFirstDay`. Adding `"cleanupPeriodDays": 400` to `~/.claude/settings.json` keeps a full year for next time. Don't change their settings for them unless they ask.
-
-## The optional ranking
-
-The last slides offer an optional, anonymous country ranking. It is off by default. Nothing is sent unless the user clicks the button in the page themselves, in their own browser. What it sends is a few totals (hours, prompts, days, streak, tokens, value), the tools used, the top model name and the personality key; never their name, prompts, project names, chat titles or file paths.
-
-You must never submit to the ranking on the user's behalf: don't call its API, don't click it with a browser tool, don't script it. If they ask you to, tell them to click it in the page themselves.
 
 ## Privacy
 
@@ -65,7 +59,7 @@ You must never submit to the ranking on the user's behalf: don't call its API, d
   - `~/.hermes/state.db`
   - Cursor's `User/globalStorage/state.vscdb` (macOS `~/Library/Application Support/Cursor/`, Linux `~/.config/Cursor/`, Windows `%APPDATA%\Cursor\`)
   - the claude.ai export file, if they point it at one
-- Nothing leaves the machine unless the user opts in to the ranking in the page.
+- Nothing leaves the machine. The page only fetches its fonts from Google Fonts; no history goes into that request.
 - The page shows the first prompt of the year, project folder names, and the title of their longest chat. The share card never shows prompt text, project names, or chat titles, so it's safe to post. Say so if they ask whether it's safe to share.
 
 ## Files

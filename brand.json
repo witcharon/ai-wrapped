@@ -7,8 +7,14 @@
   "domain": "wrapped.blurn.app",
   "siteUrl": "https://wrapped.blurn.app",
   "repoUrl": "https://github.com/witcharon/ai-wrapped",
-  "apiUrl": "https://wrapped.blurn.app/api",
+  "apiUrl": "",
   "consentVersion": "2026-12-04",
+  "company": {
+    "legalName": "Lex Proxima Studios Ltd",
+    "companyNumber": "15503490",
+    "registeredOffice": "71-75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom",
+    "email": "support@lexproximastudios.com"
+  },
   "upstream": {
     "name": "Claude Wrapped",
     "author": "Nate Herk",

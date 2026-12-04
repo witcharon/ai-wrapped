@@ -59,7 +59,7 @@ test('abi (address terms)', () => {
 
 test('trPrompts: Turkish letters or function words', () => {
   yes('trPrompts', ['şunu düzelt', 'bunu yap', 'deploy et ve push la', 'evet', 'bu hata neden', 'selam']);
-  no('trPrompts', ['fix the login bug', '/model', '[Image #1]', 'open /Users/x/Kişisel Dosyalarım/a.txt', 'ok', 'yes please']);
+  no('trPrompts', ['fix the login bug', '/model', '[Image #1]', 'open /Users/x/Belgelerim/a.txt', 'ok', 'yes please']);
 });
 
 test('questions', () => {

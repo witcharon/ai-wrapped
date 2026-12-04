@@ -1,8 +1,10 @@
 // Every visible word of the site, per language. Brand names and links come from brand.json.
 
 export function content(brand, year) {
-  const { product, presenter, presenterUrl, repoUrl, slug, upstream, consentVersion } = brand;
+  const { product, presenter, presenterUrl, repoUrl, slug, upstream, consentVersion, company } = brand;
   const presenterHost = new URL(presenterUrl).host;
+  const ranking = Boolean(brand.apiUrl); // the ranking and everything that describes it ships only when a service is behind it
+  const mail = `<a href="mailto:${company.email}">${company.email}</a>`;
 
   const submitExample = lang => ({
     v: 1,
@@ -78,7 +80,7 @@ export function content(brand, year) {
           ['Yerelde çalışır', 'Geçmişini okuyan da hikâyeyi üreten de senin makinende çalışan bir betik. Sonuç tek bir HTML dosyası.'],
           ['Hiçbir şey yüklenmez', 'Hikâye dosyası internetten yalnızca yazı tiplerini çeker. Geçmişinden tek bir bilgi bile o isteğe girmez.'],
           ['Kart sır vermez', 'Paylaşım kartında prompt metnin, proje adların, sohbet başlıkların yer almaz.'],
-          ['Sıralama senin kararın', 'Varsayılan olarak kapalı. Açarsan, gidecek sayıları göndermeden önce ekranda görürsün.'],
+          ...(ranking ? [['Sıralama senin kararın', 'Varsayılan olarak kapalı. Açarsan, gidecek sayıları göndermeden önce ekranda görürsün.']] : []),
         ],
         link: 'Gizlilik metninin tamamı',
       },
@@ -97,7 +99,7 @@ export function content(brand, year) {
       faq: {
         title: 'Sık sorulanlar',
         items: [
-          ['Güvenli mi?', `Kodun tamamı <a href="${repoUrl}">GitHub'da</a> açık. Skill geçmiş dosyalarına yalnızca okumak için bakar, hiçbirini değiştirmez ya da silmez. Sıralamayı açmadığın sürece bilgisayarından veri çıkmaz.`],
+          ['Güvenli mi?', `Kodun tamamı <a href="${repoUrl}">GitHub'da</a> açık. Skill geçmiş dosyalarına yalnızca okumak için bakar, hiçbirini değiştirmez ya da silmez. ${ranking ? 'Sıralamayı açmadığın sürece bilgisayarından veri çıkmaz.' : 'Bilgisayarından veri çıkmaz.'}`],
           ["Windows'ta ya da Linux'ta çalışır mı?", 'Claude Code ve Node.js nerede çalışıyorsa orada çalışır: macOS, Windows ve Linux.'],
           ['Geçmişim neden kısa çıktı?', 'Claude Code, 30 günden eski oturumları varsayılan olarak siler. Daha uzun tutmak için <code>~/.claude/settings.json</code> dosyasında <code>cleanupPeriodDays</code> değerini büyüt, örneğin 365 yap. Silinmiş geçmiş geri gelmez ama gelecek yılın hikâyesi tam olur.'],
           ['Node.js gerekli mi?', 'Evet, Node.js 18 ya da üstü. Terminalde <code>node -v</code> yazarak bakabilirsin.'],
@@ -115,12 +117,12 @@ export function content(brand, year) {
       privacyDoc: {
         banner: 'TASLAK — hukuki inceleme bekliyor',
         title: 'Gizlilik ve aydınlatma metni',
-        description: `${product} skill'inin hangi veriye baktığı, neyin bilgisayarında kaldığı ve isteğe bağlı sıralamada neyin gönderildiği.`,
+        description: `${product} skill'inin hangi veriye baktığı ve neyin bilgisayarında kaldığı${ranking ? ', isteğe bağlı sıralamada neyin gönderildiği' : ''}.`,
         updated: `Son güncelleme: ${consentVersion}`,
-        intro: `${product}, ${presenter} tarafından sunulan ve Claude Code içinde çalışan bir skill. Bu metin skill'in bilgisayarında neye baktığını, neyin orada kaldığını ve isteğe bağlı Türkiye sıralamasına katılırsan neyin gönderildiğini anlatır.`,
+        intro: `${product}, ${presenter} tarafından sunulan ve Claude Code içinde çalışan bir skill. Bu metin skill'in bilgisayarında neye baktığını ve neyin orada kaldığını${ranking ? ', isteğe bağlı Türkiye sıralamasına katılırsan neyin gönderildiğini' : ''} anlatır.`,
         sections: [
           ['Veri sorumlusu', [
-            ['Unvan: [DOLDURULACAK: veri sorumlusu unvanı]', 'Adres: [DOLDURULACAK: adres]', 'İletişim: [DOLDURULACAK: iletişim e-postası]'],
+            [`Unvan: ${company.legalName}`, `Adres: ${company.registeredOffice}`, `İngiltere ve Galler'de ${company.companyNumber} numarayla kayıtlı şirket`, `İletişim: ${mail}`],
           ]],
           ['Skill bilgisayarında neyi okur', [
             'Bilgisayarında bulduğu şu kayıtları okur. Kullanmadığın aracı atlar.',
@@ -131,7 +133,7 @@ export function content(brand, year) {
             'Hikâye dosyası ve bu site, yazı tiplerini Google Fonts\'tan yükler. Bu isteklerde geçmişinden hiçbir bilgi yer almaz. Google, her web isteğinde olduğu gibi IP adresini görür.',
             'Bu site çerez ya da ziyaretçi analizi aracı kullanmaz.',
           ]],
-          ['İsteğe bağlı Türkiye sıralaması', [
+          ...(ranking ? [['İsteğe bağlı Türkiye sıralaması', [
             'Sıralama varsayılan olarak kapalıdır. Açarsan, gönderilecek sayılar göndermeden önce ekranda gösterilir. Gönderilen alanlar:',
             ['Bilgisayarında rastgele üretilen bir kayıt kimliği (seni tanımlayan bir bilgi içermez)', 'Ülke (TR), yıl ve dil', 'Toplam aktif saat, ajan saati, prompt sayısı, aktif gün sayısı, en uzun seri', 'Toplam token ve tahmini liste fiyatı (USD)', 'Kullandığın araçların listesi, en çok kullandığın modelin adı ve kişilik tipin'],
             'Gönderilmeyen ve saklanmayanlar:',
@@ -145,19 +147,19 @@ export function content(brand, year) {
           ]],
           ['Saklama süresi', [
             '[DOLDURULACAK: sıralama kayıtlarının ve e-postaların saklama süresi]',
+          ]]] : []),
+          ['Bu sitenin barındırılması', [
+            `[DOLDURULACAK: barındırma sağlayıcısı, sunucu konumu, erişim günlükleri${ranking ? ', yurt dışına aktarım' : ''}]`,
           ]],
-          ['Barındırma ve aktarım', [
-            '[DOLDURULACAK: barındırma sağlayıcısı, sunucu konumu, yurt dışına aktarım, erişim günlükleri]',
-          ]],
-          ['Silme', [
+          ...(ranking ? [['Silme', [
             'Sıralama kaydın, gönderimde kullanılan kayıt kimliğiyle silinir. E-postanı da istediğin zaman sildirebilirsin.',
             'Silme yolu: [DOLDURULACAK: silme yolu, ör. hikâyedeki silme düğmesi ya da iletişim adresi]',
-          ]],
+          ]]] : []),
           ['Hakların', [
-            '6698 sayılı KVKK\'nın 11. maddesi kapsamında kişisel verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, düzeltilmesini ya da silinmesini isteme, itiraz etme ve zararın giderilmesini isteme hakların var. Başvuru için: [DOLDURULACAK: başvuru yolu]',
+            `6698 sayılı KVKK'nın 11. maddesi kapsamında kişisel verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, düzeltilmesini ya da silinmesini isteme, itiraz etme ve zararın giderilmesini isteme hakların var. Başvuru için: ${mail}`,
           ]],
           ['Bu metindeki değişiklikler', [
-            'Metin değişirse yukarıdaki tarih ve onay metninin sürümü güncellenir.',
+            `Metin değişirse yukarıdaki tarih${ranking ? ' ve onay metninin sürümü' : ''} güncellenir.`,
           ]],
         ],
       },
@@ -224,7 +226,7 @@ export function content(brand, year) {
           ['Runs locally', 'A script on your own machine reads your history and builds the story. The result is a single HTML file.'],
           ['Nothing is uploaded', 'The story file only fetches its fonts from the internet. None of your history goes into that request.'],
           ['The card keeps secrets', 'The share card never shows your prompts, project names or chat titles.'],
-          ['Ranking is your call', 'Off by default. If you turn it on, you see the exact numbers before anything is sent.'],
+          ...(ranking ? [['Ranking is your call', 'Off by default. If you turn it on, you see the exact numbers before anything is sent.']] : []),
         ],
         link: 'Read the full privacy notice',
       },
@@ -243,7 +245,7 @@ export function content(brand, year) {
       faq: {
         title: 'Questions',
         items: [
-          ['Is it safe?', `All of the code is open <a href="${repoUrl}">on GitHub</a>. The skill only reads your history files and never changes or deletes them. Unless you turn the ranking on, no data leaves your computer.`],
+          ['Is it safe?', `All of the code is open <a href="${repoUrl}">on GitHub</a>. The skill only reads your history files and never changes or deletes them. ${ranking ? 'Unless you turn the ranking on, no data leaves your computer.' : 'No data leaves your computer.'}`],
           ['Does it work on Windows or Linux?', 'It runs wherever Claude Code and Node.js run: macOS, Windows and Linux.'],
           ['Why is my history so short?', 'Claude Code deletes sessions older than 30 days by default. To keep more, raise <code>cleanupPeriodDays</code> in <code>~/.claude/settings.json</code>, for example to 365. Deleted history will not come back, but next year\'s story will be complete.'],
           ['Do I need Node.js?', 'Yes, Node.js 18 or newer. Type <code>node -v</code> in a terminal to check.'],
@@ -261,12 +263,12 @@ export function content(brand, year) {
       privacyDoc: {
         banner: 'DRAFT — awaiting legal review',
         title: 'Privacy notice',
-        description: `What the ${product} skill looks at, what stays on your computer and what the optional ranking sends.`,
+        description: `What the ${product} skill looks at and what stays on your computer${ranking ? ', and what the optional ranking sends' : ''}.`,
         updated: `Last updated: ${consentVersion}`,
-        intro: `${product} is a skill that runs inside Claude Code, presented by ${presenter}. This notice explains what the skill looks at on your computer, what stays there and what is sent if you join the optional Turkey ranking.`,
+        intro: `${product} is a skill that runs inside Claude Code, presented by ${presenter}. This notice explains what the skill looks at on your computer and what stays there${ranking ? ', and what is sent if you join the optional Turkey ranking' : ''}.`,
         sections: [
           ['Data controller', [
-            ['Name: [TO FILL: data controller legal name]', 'Address: [TO FILL: address]', 'Contact: [TO FILL: contact email]'],
+            [`Name: ${company.legalName}`, `Address: ${company.registeredOffice}`, `Company number ${company.companyNumber}, registered in England and Wales`, `Contact: ${mail}`],
           ]],
           ['What the skill reads on your computer', [
             'It reads the following records if it finds them, and skips tools you do not use.',
@@ -277,7 +279,7 @@ export function content(brand, year) {
             'The story file and this site load their fonts from Google Fonts. Those requests carry nothing from your history. Like any web request, Google sees your IP address.',
             'This site uses no cookies and no visitor analytics.',
           ]],
-          ['The optional Turkey ranking', [
+          ...(ranking ? [['The optional Turkey ranking', [
             'The ranking is off by default. If you turn it on, the numbers are shown on screen before they are sent. Fields that are sent:',
             ['A random entry ID created on your computer (it says nothing about who you are)', 'Country (TR), year and language', 'Total active hours, agent hours, prompt count, active days, longest streak', 'Total tokens and an estimated list price (USD)', 'The list of tools you used, the name of your top model and your persona type'],
             'Never sent and never stored:',
@@ -291,19 +293,19 @@ export function content(brand, year) {
           ]],
           ['How long we keep it', [
             '[TO FILL: retention period for ranking entries and emails]',
+          ]]] : []),
+          ['How this site is hosted', [
+            `[TO FILL: hosting provider, server location, access logs${ranking ? ', international transfers' : ''}]`,
           ]],
-          ['Hosting and transfers', [
-            '[TO FILL: hosting provider, server location, international transfers, access logs]',
-          ]],
-          ['Deleting', [
+          ...(ranking ? [['Deleting', [
             'Your ranking entry is deleted using the entry ID it was sent with. You can also have your email deleted at any time.',
             'How to delete: [TO FILL: deletion path, e.g. the delete button in the story or a contact address]',
-          ]],
+          ]]] : []),
           ['Your rights', [
-            'Under Article 11 of Turkey\'s data protection law (KVKK, Law No. 6698) you can ask whether your personal data is processed, request information about it, learn whether it is used for its purpose, know who it is shared with, ask for it to be corrected or deleted, object, and claim compensation for damage. To apply: [TO FILL: application route]',
+            `Under Article 11 of Turkey's data protection law (KVKK, Law No. 6698) you can ask whether your personal data is processed, request information about it, learn whether it is used for its purpose, know who it is shared with, ask for it to be corrected or deleted, object, and claim compensation for damage. To apply: ${mail}`,
           ]],
           ['Changes to this notice', [
-            'If this notice changes, the date above and the consent text version are updated.',
+            `If this notice changes, the date above${ranking ? ' and the consent text version' : ''} is updated.`,
           ]],
         ],
       },

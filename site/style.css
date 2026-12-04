@@ -91,6 +91,7 @@ code {
 .logo {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 44px;
   font-size: 28px;
   font-weight: 700;
@@ -101,6 +102,12 @@ code {
 }
 
 .logo span { color: var(--blue); }
+
+.logo img {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
 
 .product {
   display: none;

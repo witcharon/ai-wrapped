@@ -12,8 +12,8 @@ Görseller uydurma bir kullanıcının örnek verisiyle çekildi.
 |:---:|:---:|:---:|:---:|
 | <img src="docs/cover.jpg" width="180" alt="Kapak"> | <img src="docs/hours.jpg" width="180" alt="Saatler"> | <img src="docs/sources.jpg" width="180" alt="Kullandığın araçlar"> | <img src="docs/receipts.jpg" width="180" alt="Sayaçlar"> |
 | Kapak | Saatler | Araçlar | Sayaçlar |
-| <img src="docs/leverage.jpg" width="180" alt="Kaldıraç"> | <img src="docs/persona.jpg" width="180" alt="Çalışma tarzı"> | <img src="docs/rank.jpg" width="180" alt="İsteğe bağlı Türkiye sıralaması"> | <img src="docs/summary-card1.jpg" width="180" alt="Paylaşım kartı"> |
-| Kaldıraç | Çalışma tarzın | Sıralama (isteğe bağlı) | Paylaşım kartı |
+| <img src="docs/leverage.jpg" width="180" alt="Kaldıraç"> | <img src="docs/persona.jpg" width="180" alt="Çalışma tarzı"> | <img src="docs/usecases.jpg" width="180" alt="Kullanım türleri"> | <img src="docs/summary-card1.jpg" width="180" alt="Paylaşım kartı"> |
+| Kaldıraç | Çalışma tarzın | Türlerin | Paylaşım kartı |
 
 ## Kurulum
 
@@ -85,8 +85,6 @@ Claude uygulamasındaki sohbetlerini eklemek için: claude.ai ya da Claude Deskt
 
 Her şey bilgisayarında çalışır, hiçbir şey yüklenmez. Sayfa açılırken yalnız yazı tipleri Google Fonts'tan indirilir; geçmişinden hiçbir bilgi gitmez. Sayfa yılın ilk prompt'unu, proje klasörü adlarını ve en uzun sohbetinin başlığını gösterir; paylaşım kartında bunların hiçbiri yer almaz.
 
-Hikâyenin sonunda isteğe bağlı, anonim bir ülke sıralaması var. Varsayılan olarak kapalıdır; yalnız sen sayfadaki düğmeye kendin tıklarsan birkaç toplam sayı (saat, prompt, gün, seri, token, değer) gönderilir. Adın, prompt'ların, proje adların ve dosya yolların asla gönderilmez. Claude bu gönderimi senin yerine yapmaz.
-
 ## Tam bir yıl için
 
 Claude Code varsayılan olarak 30 günden eski oturumları siler. Bir yılı tam tutmak için `~/.claude/settings.json` dosyasına ekle:
@@ -104,8 +102,10 @@ Saatler duvar saatidir: herhangi bir araç çalışırken ya da sen yazarken ge�
 ```bash
 node --test                                          # testler
 node site/build.mjs                                  # tanıtım sitesini site/dist'e üretir
-node leaderboard/server.mjs --static site/dist       # sıralama servisi + site, yerelde
+node leaderboard/server.mjs --static site/dist       # siteyi yerelde sunar
 ```
+
+`leaderboard/` isteğe bağlı bir ülke sıralaması servisinin kodudur. Bu sürümde kapalıdır: `brand.json`'da `apiUrl` boş olduğu için hikâyede sıralama slaytı yoktur ve hiçbir yere gönderim yapılmaz. Ayrıntı `leaderboard/README.md`'de.
 
 Ürün adı, bağlantılar ve skill adı `brand.json`'dan gelir. Ad değişirse üç yer birlikte değişmeli: `brand.json` (`slug`), `SKILL.md` başlığındaki `name` ve skill'in kurulduğu klasörün adı.
 
@@ -113,7 +113,7 @@ node leaderboard/server.mjs --static site/dist       # sıralama servisi + site,
 
 Nate Herk'in [Claude Wrapped](https://github.com/nateherkai/claude-wrapped)'i (MIT) üzerine kurulmuştur. Bu proje de MIT lisanslıdır (`LICENSE`).
 
-Blurn adı ve ikonu (`assets/blurn-icon.png`) Blurn'e aittir ve MIT lisansı kapsamında değildir.
+Blurn, Lex Proxima Studios Ltd'nin ürünüdür. Blurn adı ve ikonu (`assets/blurn-icon.png`) Blurn'e aittir ve MIT lisansı kapsamında değildir.
 
 ---
 
@@ -129,6 +129,6 @@ Install the skill from https://github.com/witcharon/ai-wrapped into my ~/.claude
 
 **Run:** `/ai-wrapped`, or `node ~/.claude/skills/ai-wrapped/scripts/wrapped.mjs`. Options: `--year`, `--name`, `--lang tr|en`, `--rate <amount> --currency TRY|USD|EUR`, `--chat <export>`, `--out <dir>`, `--no-open`.
 
-**Privacy:** everything runs locally and nothing is uploaded. The anonymous country ranking at the end is optional and off by default; it only sends a few totals when you click the button yourself.
+**Privacy:** everything runs locally and nothing is uploaded. The page only fetches its fonts from Google Fonts.
 
 **Credits:** built on Nate Herk's [Claude Wrapped](https://github.com/nateherkai/claude-wrapped) (MIT). An unofficial fan project, not affiliated with Anthropic, OpenAI, Cursor or Spotify. The Blurn name and icon belong to Blurn and aren't covered by the MIT license.

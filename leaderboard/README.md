@@ -1,4 +1,6 @@
-# Leaderboard (optional, off by default)
+# Leaderboard (optional, off in this release)
+
+**Status: off.** `apiUrl` in `brand.json` is empty, so the story has no ranking slide and sends nothing, and the site and privacy notice don't mention a ranking. To turn it on: host this service, set `apiUrl` (for example `https://wrapped.blurn.app/api`), fill the remaining `[DOLDURULACAK]` / `[TO FILL]` fields of the privacy notice in `site/content.mjs`, and put the ranking paragraphs back into the root `README.md` and `SKILL.md` (including the rule that Claude never submits on the user's behalf).
 
 A single-process, dependency-free Node service. A Wrapped story can send it anonymous yearly totals, but only if the user opts in. In return the user sees a "top X% in Türkiye" rank. It can also keep an email address for updates, again only with consent. It can serve the static site from the same process.
 

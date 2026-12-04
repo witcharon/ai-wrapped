@@ -35,7 +35,7 @@ function header(lang, page) {
   const switcher = LANGS.map(l => `<a href="${PATHS[l][page]}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('');
   return `<header class="container header">
   <div class="brand">
-    <a class="logo" href="${brand.presenterUrl}" aria-label="${esc(t.ui.presenterHome)}">${esc(brand.presenter.toLowerCase())}<span>.</span></a>
+    <a class="logo" href="${brand.presenterUrl}" aria-label="${esc(t.ui.presenterHome)}"><img src="/blurn-icon.png" alt="" width="28" height="28">${esc(brand.presenter.toLowerCase())}<span>.</span></a>
     <a class="product" href="${PATHS[lang].home}" aria-label="${esc(t.ui.home)}">${esc(brand.product)}</a>
   </div>
   <div class="headerEnd">
@@ -117,8 +117,8 @@ for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('cl
 `;
 }
 
-const sectionHead = (n, id, title, lede) => `<div class="secHead">
-  <span class="num" aria-hidden="true">${n}</span>
+const sectionHead = (id, title, lede) => `<div class="secHead">
+  <span class="num" aria-hidden="true">__NUM__</span>
   <h2 id="${id}">${esc(title)}</h2>
   ${lede ? `<p class="lede">${esc(lede)}</p>` : ''}
 </div>`;
@@ -153,7 +153,7 @@ function home(lang) {
 </section>
 
 <section class="sec" aria-labelledby="moments">
-  ${sectionHead('01', 'moments', moments.title, moments.lede)}
+  ${sectionHead('moments', moments.title, moments.lede)}
   <ul class="tiles">
     ${moments.items.map((m, i) => `<li class="tile ${tones[i]}">
       ${shape(tileShapes[i], 'tileShape')}
@@ -166,22 +166,22 @@ function home(lang) {
 </section>
 
 <section class="sec" aria-labelledby="tools">
-  ${sectionHead('02', 'tools', tools.title, tools.lede)}
+  ${sectionHead('tools', tools.title, tools.lede)}
   <ul class="toolList">
     ${tools.items.map(([name, what]) => `<li><strong>${esc(name)}</strong><span>${esc(what)}</span></li>`).join('\n    ')}
   </ul>
 </section>
 
 <section class="sec" aria-labelledby="privacy">
-  ${sectionHead('03', 'privacy', privacy.title)}
+  ${sectionHead('privacy', privacy.title)}
   <dl class="facts">
     ${privacy.items.map(([term, desc]) => `<div><dt>${esc(term)}</dt><dd>${esc(desc)}</dd></div>`).join('\n    ')}
   </dl>
   <a class="key" href="${PATHS[lang].privacy}">${esc(privacy.link)}</a>
 </section>
 
-<section class="sec" aria-labelledby="ranking">
-  ${sectionHead('04', 'ranking', ranking.title)}
+${brand.apiUrl ? `<section class="sec" aria-labelledby="ranking">
+  ${sectionHead('ranking', ranking.title)}
   <div class="rank">
     <div class="rankText">
       ${ranking.body.map(p => `<p>${esc(p)}</p>`).join('\n      ')}
@@ -193,16 +193,18 @@ function home(lang) {
       <p class="note">${esc(ranking.deleteNote)}</p>
     </figure>
   </div>
-</section>
+</section>` : ''}
 
 <section class="sec" aria-labelledby="faq">
-  ${sectionHead('05', 'faq', faq.title)}
+  ${sectionHead('faq', faq.title)}
   <div class="faq">
     ${faq.items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('\n    ')}
   </div>
 </section>`;
 
-  return layout({ lang, page: 'home', title: t.meta.title, description: t.meta.description, body });
+  let n = 0;
+  const numbered = body.replaceAll('__NUM__', () => String(++n).padStart(2, '0'));
+  return layout({ lang, page: 'home', title: t.meta.title, description: t.meta.description, body: numbered });
 }
 
 function privacyPage(lang) {
