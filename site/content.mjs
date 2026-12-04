@@ -115,7 +115,6 @@ export function content(brand, year) {
       },
       submitExample: submitExample('tr'),
       privacyDoc: {
-        banner: 'TASLAK — hukuki inceleme bekliyor',
         title: 'Gizlilik ve aydınlatma metni',
         description: `${product} skill'inin hangi veriye baktığı ve neyin bilgisayarında kaldığı${ranking ? ', isteğe bağlı sıralamada neyin gönderildiği' : ''}.`,
         updated: `Son güncelleme: ${consentVersion}`,
@@ -263,7 +262,6 @@ export function content(brand, year) {
       },
       submitExample: submitExample('en'),
       privacyDoc: {
-        banner: 'DRAFT — awaiting legal review',
         title: 'Privacy notice',
         description: `What the ${product} skill looks at and what stays on your computer${ranking ? ', and what the optional ranking sends' : ''}.`,
         updated: `Last updated: ${consentVersion}`,

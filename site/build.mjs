@@ -211,7 +211,6 @@ function privacyPage(lang) {
   const d = copy[lang].privacyDoc;
   const block = b => Array.isArray(b) ? `<ul>${b.map(li => `<li>${todo(li)}</li>`).join('')}</ul>` : `<p>${todo(b)}</p>`;
   const body = `
-<p class="draft" role="note">${esc(d.banner)}</p>
 <article class="doc">
   <div class="docHead">
     <h1 class="title">${esc(d.title)}</h1>
