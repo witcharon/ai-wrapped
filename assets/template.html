@@ -203,7 +203,7 @@ const params = new URLSearchParams(location.search);
 const IS_DEMO = params.has('demo');
 let D = readJSON('wrapped-data');
 if (!D || IS_DEMO) D = DEMO;
-const BRAND = readJSON('brand-data') || { product: 'AI Wrapped', presenter: 'Blurn', presenterUrl: 'https://blurn.app', slug: 'ai-wrapped', domain: 'wrapped.blurn.app',
+const BRAND = readJSON('brand-data') || { product: 'AI Wrapped', signature: 'Wrapped', presenter: 'Blurn', presenterUrl: 'https://blurn.app', slug: 'ai-wrapped', domain: 'wrapped.blurn.app',
   siteUrl: 'https://wrapped.blurn.app', repoUrl: '', apiUrl: '', consentVersion: '', upstream: { name: 'Claude Wrapped', author: 'Nate Herk', url: 'https://github.com/nateherkai/claude-wrapped', license: 'MIT' } };
 const BLURN_ICON = "__BLURN_ICON__";
 const FREEZE_AT = params.get('slide');
@@ -342,7 +342,7 @@ const I18N = {
       shareText: (y, p, d) => `${y} ${p} özetim. Seninkini çıkar: ${d}` },
     card: { line1: n => n || 'Benim yılım', line2: `${cap(AI)} ile bir yıl`, persona: 'ÇALIŞMA TARZIM', models: 'MODELLER', genres: 'TÜRLER', skills: 'SKILL’LER', cmds: 'KOMUTLAR', tools: 'ALET ÇANTASI',
       chat: 'CLAUDE UYGULAMASI', time: useMin ? 'DAKİKA AKTİF ÇALIŞMA' : 'SAAT AKTİF ÇALIŞMA', prompts: 'PROMPT', days: 'GÜN AKTİF', lev: 'KALDIRAÇ (TAHMİN)',
-      topPct: p => `İlk ${pctNum(p)}`, topPctL: 'CLAUDE CODE KULLANICILARI', tokens: 'TOKEN', genre: 'BİR NUMARALI TÜR', sources: 'ARAÇLAR', before: '', after: 'SUNAR' },
+      topPct: p => `İlk ${pctNum(p)}`, topPctL: 'CLAUDE CODE KULLANICILARI', tokens: 'TOKEN', genre: 'BİR NUMARALI TÜR', sources: 'ARAÇLAR' },
   },
   en: {
     toggle: 'TR', toggleLabel: 'Türkçe’ye geç', paused: 'PAUSED', prev: 'Previous', next: 'Next', pause: 'Pause', sound: 'Sound',
@@ -436,7 +436,7 @@ const I18N = {
       shareText: (y, p, d) => `My ${y} ${p}. Make yours at ${d}` },
     card: { line1: n => n ? `${n}'s year` : 'My year', line2: `with ${AI}`, persona: `MY ${upper(AI)} PERSONALITY`, models: 'TOP MODELS', genres: 'TOP GENRES', skills: 'TOP SKILLS', cmds: 'TOP COMMANDS', tools: 'TOP TOOLS',
       chat: 'IN THE CLAUDE APP', time: (useMin ? 'MINUTES' : 'HOURS') + ' ACTIVE', prompts: 'PROMPTS SENT', days: 'DAYS ACTIVE', lev: 'LEVERAGE (EST.)',
-      topPct: p => `Top ${p}%`, topPctL: 'OF CLAUDE CODE USERS', tokens: 'TOKENS', genre: 'TOP GENRE', sources: 'TOOLS', before: 'PRESENTED BY', after: '' },
+      topPct: p => `Top ${p}%`, topPctL: 'OF CLAUDE CODE USERS', tokens: 'TOKENS', genre: 'TOP GENRE', sources: 'TOOLS' },
   },
 };
 const L = I18N[LANG];
@@ -1064,14 +1064,12 @@ const Card = (() => {
     const lines = [SOURCES.length > 1 && [C.sources, SOURCES.map(s => srcName(s.key)).join(' · ')], g && [C.genre, g]].filter(Boolean);
     lines.forEach(([t, v], i) => { const y = 1540 + i * 118 + (lines.length === 1 ? 60 : 0); label(t, 80, y); x.font = F(800, fit(v, 920, 52, 34)); x.fillText(ell(v, 920), 80, y + 60); });
     // footer: presenter signature
-    x.globalAlpha = .25; x.fillRect(80, 1784, 920, 3); x.globalAlpha = 1;
-    let fx = 80; const baseY = 1856;
-    if (C.before) { x.font = M(700, 24); x.fillText(C.before, fx, baseY - 6); fx += x.measureText(C.before).width + 22; }
-    if (icon) { x.save(); roundRect(x, fx, 1812, 60, 60, 14); x.clip(); x.drawImage(icon, fx, 1812, 60, 60); x.restore(); fx += 76; }
-    const word = BRAND.presenter.toLowerCase(); x.font = `italic ${F(800, 54)}`; x.fillText(word, fx, baseY); fx += x.measureText(word).width + 2;
-    x.fillStyle = '#2a62f5'; x.fillText('.', fx, baseY); fx += x.measureText('.').width + 18; x.fillStyle = th.fg;
-    if (C.after) { x.font = M(700, 24); x.fillText(C.after, fx, baseY - 6); }
-    x.textAlign = 'right'; x.font = M(700, 24); x.fillText(BRAND.domain, 1000, baseY - 6); x.textAlign = 'left';
+    // footer: a small, quiet signature (icon + wordmark in the heading font), never louder than the numbers
+    x.globalAlpha = .2; x.fillRect(80, 1790, 920, 2); x.globalAlpha = 1;
+    let fx = 80; const baseY = 1852, is = 44;
+    if (icon) { x.save(); roundRect(x, fx, baseY - is + 8, is, is, 11); x.clip(); x.drawImage(icon, fx, baseY - is + 8, is, is); x.restore(); fx += is + 14; }
+    x.fillStyle = th.fg; x.font = F(800, 38); x.fillText(BRAND.signature || BRAND.product, fx, baseY);
+    x.globalAlpha = .7; x.textAlign = 'right'; x.font = M(700, 22); x.fillText(BRAND.domain, 1000, baseY - 2); x.textAlign = 'left'; x.globalAlpha = 1;
     return c;
   }
   function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
