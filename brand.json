@@ -1,0 +1,17 @@
+{
+  "product": "AI Wrapped",
+  "presenter": "Blurn",
+  "presenterUrl": "https://blurn.app",
+  "slug": "ai-wrapped",
+  "domain": "wrapped.blurn.app",
+  "siteUrl": "https://wrapped.blurn.app",
+  "repoUrl": "https://github.com/witcharon/ai-wrapped",
+  "apiUrl": "https://wrapped.blurn.app/api",
+  "consentVersion": "2026-12-04",
+  "upstream": {
+    "name": "Claude Wrapped",
+    "author": "Nate Herk",
+    "url": "https://github.com/nateherkai/claude-wrapped",
+    "license": "MIT"
+  }
+}

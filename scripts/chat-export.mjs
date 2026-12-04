@@ -1,4 +1,4 @@
-// Claude Wrapped: reads a claude.ai data export (Settings > Privacy > Export data).
+// AI Wrapped: reads a claude.ai data export (Settings > Privacy > Export data).
 // Accepts the downloaded .zip, the unzipped folder, or conversations.json itself.
 // Read-only, and nothing leaves the computer.
 import fs from 'node:fs';
@@ -88,7 +88,7 @@ function messageText(m) {
   return typeof m.content === 'string' ? m.content : '';
 }
 
-const CHAT_PROJECT = 'Claude app chats';
+const CHAT_PROJECT = 'claude.ai';
 
 // Turns the export into the same aggregate shape the Claude Code scanner produces, plus a chat summary.
 export function scanChatExport(input, year) {
@@ -144,7 +144,7 @@ export function scanChatExport(input, year) {
         inc(A.entrypoints, 'claude.ai');
         const words = scorePrompt(A, text);
         if (S.textPrompts < 3) { S.text += ' ' + text.slice(0, 1500); S.textPrompts++; }
-        if (!A.firstPrompt || ts < A.firstPrompt.ts) A.firstPrompt = { ts, text: text.replace(/\s+/g, ' ').slice(0, 160), project: 'the Claude app' };
+        if (!A.firstPrompt || ts < A.firstPrompt.ts) A.firstPrompt = { ts, text: text.replace(/\s+/g, ' ').slice(0, 160), project: CHAT_PROJECT };
         if (!A.longestPrompt || words > A.longestPrompt.words) A.longestPrompt = { ts, words };
       }
     }
@@ -155,7 +155,7 @@ export function scanChatExport(input, year) {
       chat.longest = { name: String(conv.name || '').trim().slice(0, 80) || 'Untitled chat', messages: msgs.length, date: dayKey(new Date(S.start)) };
     A.sessions.push({
       project: CHAT_PROJECT, cwd: null, start: S.start, end: S.end, activeMin: Math.round(S.activeMs / 60000),
-      prompts: S.prompts, msgs: S.msgs, tokens: 0, entry: 'claude.ai', cat: categorize(S.text), weekday: new Date(S.start).getDay(),
+      prompts: S.prompts, msgs: S.msgs, tokens: 0, entry: 'claude.ai', cat: categorize(S.text), weekday: new Date(S.start).getDay(), source: 'claude-app',
     });
   }
   const dayKeys = Object.keys(A.days).sort();

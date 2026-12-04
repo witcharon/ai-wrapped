@@ -1,23 +1,15 @@
-// Claude Wrapped: scans a batch of Claude Code session transcripts (.jsonl)
+// AI Wrapped: scans a batch of Claude Code session transcripts (.jsonl)
 // and returns mergeable aggregates. Runs in a worker thread. Read-only.
 import { parentPort, workerData } from 'node:worker_threads';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { GAP_CAP_MS, categorize, dayKey, inc, wordCount, newAgg, scorePrompt, scoreReply } from './common.mjs';
+import { GAP_CAP_MS, categorize, dayKey, inc, newAgg, scorePrompt, scoreReply } from './common.mjs';
+import { LANGS, projectName } from './sources/shared.mjs';
 
 const { files, year } = workerData;
-
-const LANGS = {
-  ts: 'TypeScript', tsx: 'TypeScript', js: 'JavaScript', jsx: 'JavaScript', mjs: 'JavaScript', cjs: 'JavaScript',
-  py: 'Python', ipynb: 'Python', rb: 'Ruby', go: 'Go', rs: 'Rust', java: 'Java', kt: 'Kotlin', swift: 'Swift',
-  c: 'C', h: 'C', cpp: 'C++', cc: 'C++', hpp: 'C++', cs: 'C#', php: 'PHP', scala: 'Scala', dart: 'Dart',
-  lua: 'Lua', r: 'R', jl: 'Julia', ex: 'Elixir', exs: 'Elixir', sol: 'Solidity', zig: 'Zig', vue: 'Vue', svelte: 'Svelte',
-  html: 'HTML', htm: 'HTML', css: 'CSS', scss: 'CSS', sass: 'CSS', less: 'CSS',
-  md: 'Markdown', mdx: 'Markdown', txt: 'Plain text', rst: 'Plain text',
-  json: 'JSON', jsonl: 'JSON', yaml: 'YAML', yml: 'YAML', toml: 'TOML', xml: 'XML', csv: 'CSV', tsv: 'CSV',
-  sql: 'SQL', sh: 'Shell', bash: 'Shell', zsh: 'Shell', ps1: 'PowerShell', bat: 'Shell', dockerfile: 'Docker',
-  svg: 'SVG', tf: 'Terraform', prisma: 'Prisma', graphql: 'GraphQL', gql: 'GraphQL',
-};
+const HOME = os.homedir();
+const projectOf = cwd => projectName(cwd, HOME, 'Claude Code');
 
 const BUILTIN_SLASH = new Set(['/clear', '/compact', '/model', '/config', '/help', '/resume', '/login', '/logout', '/cost', '/status',
   '/exit', '/quit', '/memory', '/permissions', '/doctor', '/init', '/mcp', '/hooks', '/agents', '/context', '/usage', '/rewind',
@@ -38,13 +30,6 @@ const fileSet = new Set();
 
 const day = k => (A.days[k] ||= { prompts: 0, msgs: 0, minutes: 0, tokens: 0, sessions: 0 });
 
-function projectName(cwd) {
-  if (!cwd) return null;
-  // Worktrees live under <repo>/.claude/worktrees/<name>; credit the repo.
-  const root = cwd.split(/[\\/]\.claude[\\/]worktrees[\\/]/)[0];
-  return path.basename(root).replace(/[-_][0-9a-f]{6,}$/i, '') || null;
-}
-
 function humanText(content) {
   // Returns the human-typed text of a user message, or null for tool results / system noise.
   if (typeof content === 'string') return content;
@@ -64,14 +49,13 @@ function humanText(content) {
 function processFile(file) {
   const isSub = /[\\/]subagents[\\/]/.test(file);
   const sessionId = path.basename(file, '.jsonl');
-  const project = file.split(/[\\/]projects[\\/]/)[1]?.split(/[\\/]/)[0] || 'unknown';
   let stat;
   try { stat = fs.statSync(file); } catch { return; }
   A.files++; A.bytes += stat.size;
   if (isSub) A.subagentFiles++;
 
   const S = {
-    id: sessionId, project, cwd: null, start: 0, end: 0, activeMs: 0, prompts: 0, msgs: 0, tokens: 0,
+    id: sessionId, cwd: null, start: 0, end: 0, activeMs: 0, prompts: 0, msgs: 0, tokens: 0,
     entry: null, text: '', textPrompts: 0, last: 0, days: new Set(), firstDay: null,
   };
 
@@ -115,15 +99,16 @@ function processFile(file) {
     if (carry && carry.length) handleLine(carry, S, isSub, touch);
   } finally { fs.closeSync(fd); }
 
-  if (isSub || !S.start) return;
+  if (isSub) { A.subagentMinutes += S.activeMs / 60000; return; } // agent work, not time at the keyboard
+  if (!S.start) return;
   // Session summary
   const sd = new Date(S.start);
   for (const k of S.days) day(k).sessions++;
   const cat = categorize(S.text);
   A.sessions.push({
-    project: projectName(S.cwd) || S.project, cwd: S.cwd, start: S.start, end: S.end,
+    project: projectOf(S.cwd), cwd: S.cwd, start: S.start, end: S.end,
     activeMin: Math.round(S.activeMs / 60000), prompts: S.prompts, msgs: S.msgs, tokens: S.tokens,
-    entry: S.entry, cat, weekday: sd.getDay(),
+    entry: S.entry, cat, weekday: sd.getDay(), source: 'claude-code',
   });
 }
 
@@ -243,10 +228,9 @@ function handleLine(line, S, isSub, touch) {
   A.weekdays[d.getDay()]++;
   if (o.entrypoint) inc(A.entrypoints, o.entrypoint);
   const words = scorePrompt(A, prompt);
-  
   if (S.textPrompts < 3) { S.text += ' ' + prompt.slice(0, 1500); S.textPrompts++; }
   const snippet = prompt.replace(/\s+/g, ' ').slice(0, 160);
-  if (!A.firstPrompt || ts < A.firstPrompt.ts) A.firstPrompt = { ts, text: snippet, project: projectName(S.cwd) };
+  if (!A.firstPrompt || ts < A.firstPrompt.ts) A.firstPrompt = { ts, text: snippet, project: projectOf(S.cwd) };
   if (!A.longestPrompt || words > A.longestPrompt.words) A.longestPrompt = { ts, words };
 }
 

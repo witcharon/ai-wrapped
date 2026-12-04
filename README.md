@@ -1,98 +1,134 @@
-# Claude Wrapped
+# AI Wrapped
 
-Your year with Claude, told like Spotify Wrapped. Type `/claude-wrapped` in Claude Code, and it turns the history already on your computer into a story: your hours, top model, most-played skills, your biggest day, the receipts, and your Claude personality, with its own music and a share card at the end.
+Yapay zekâyla geçen yılın, Spotify Wrapped tadında. Claude Code'da `/ai-wrapped` yazıyorsun; bilgisayarında zaten duran geçmişini okuyup bir hikâyeye çeviriyor: kaç saat çalıştığın, en çok hangi modeli kullandığın, en yoğun günün, kaç kez "lütfen" dediğin, ajanların senin yerine kaç saat çalıştığı ve sonunda sana bir yapay zekâ kişiliği. Kendi müziği var, en sonda da paylaşılabilir bir kart çıkıyor.
 
-Presented by AIS. An unofficial fan project, not affiliated with Anthropic or Spotify.
+Claude Code, Codex, Hermes ve Cursor geçmişini birlikte okur; hangisi kuruluysa. İstersen claude.ai sohbet dışa aktarımını da ekleyebilirsin. Hikâye Türkçe ya da İngilizce olabilir.
 
-![Claude Wrapped slides: cover, hours, top model, receipts, personality, and the share card](docs/hero.jpg)
+Hayran yapımı, gayriresmî bir projedir; Anthropic, OpenAI, Cursor ya da Spotify ile bağlantısı yoktur.
 
-## What you'll get
-
-Up to 23 full-screen slides you tap through like a story, with a soundtrack that builds as the reveals get bigger. These screenshots use sample data from a made-up user, so yours will show your own numbers.
+Görseller uydurma bir kullanıcının örnek verisiyle çekildi.
 
 | | | | |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/cover.jpg" width="180" alt="Cover slide"> | <img src="docs/first-prompt.jpg" width="180" alt="Your first prompt of the year"> | <img src="docs/days.jpg" width="180" alt="Days active as twelve calendars"> | <img src="docs/hours.jpg" width="180" alt="Hours with Claude"> |
-| Cover | First prompt | Days active | Hours (after a quiz) |
-| <img src="docs/top-model.jpg" width="180" alt="Top model reveal"> | <img src="docs/skills.jpg" width="180" alt="Most-played skills"> | <img src="docs/receipts.jpg" width="180" alt="The receipts"> | <img src="docs/personality.jpg" width="180" alt="Claude personality"> |
-| Top model | Top skills | The receipts | Your personality |
+| <img src="docs/cover.jpg" width="180" alt="Kapak"> | <img src="docs/hours.jpg" width="180" alt="Saatler"> | <img src="docs/sources.jpg" width="180" alt="Kullandığın araçlar"> | <img src="docs/receipts.jpg" width="180" alt="Sayaçlar"> |
+| Kapak | Saatler | Araçlar | Sayaçlar |
+| <img src="docs/leverage.jpg" width="180" alt="Kaldıraç"> | <img src="docs/persona.jpg" width="180" alt="Çalışma tarzı"> | <img src="docs/rank.jpg" width="180" alt="İsteğe bağlı Türkiye sıralaması"> | <img src="docs/summary-card1.jpg" width="180" alt="Paylaşım kartı"> |
+| Kaldıraç | Çalışma tarzın | Sıralama (isteğe bağlı) | Paylaşım kartı |
 
-Along the way it also covers your top projects, Claude's toolbox, your genres, languages, your Claude clock, your biggest day, what your year would have cost at API prices, and roughly where you rank.
+## Kurulum
 
-At the end you get a 1080x1920 share card in four colors. It leaves out your prompts and project names, so it's safe to post.
+[Claude Code](https://claude.com/claude-code) ve Node 18 ya da üstü gerekir (`node --version`; yoksa [nodejs.org](https://nodejs.org)).
 
-| | | | |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/card-1.jpg" width="180" alt="Share card, orange"> | <img src="docs/card-2.jpg" width="180" alt="Share card, purple"> | <img src="docs/card-3.jpg" width="180" alt="Share card, dark"> | <img src="docs/card-4.jpg" width="180" alt="Share card, pink"> |
-
-## Install
-
-You need [Claude Code](https://claude.com/claude-code) and Node 18 or newer (`node --version`; get it at [nodejs.org](https://nodejs.org)).
-
-**Easiest:** open Claude Code and paste this:
+**En kolayı:** Claude Code'u aç ve şunu yapıştır:
 
 ```
-Install the skill from https://github.com/nateherkai/claude-wrapped into my ~/.claude/skills/claude-wrapped folder
+https://github.com/witcharon/ai-wrapped adresindeki skill'i ~/.claude/skills/ai-wrapped klasörüme kur, sonra /ai-wrapped komutunu çalıştır.
 ```
 
-**Or do it yourself:**
-
-Mac or Linux:
+**Ya da elle:**
 
 ```bash
-git clone https://github.com/nateherkai/claude-wrapped ~/.claude/skills/claude-wrapped
+git clone https://github.com/witcharon/ai-wrapped ~/.claude/skills/ai-wrapped
 ```
 
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/nateherkai/claude-wrapped "$env:USERPROFILE\.claude\skills\claude-wrapped"
+git clone https://github.com/witcharon/ai-wrapped "$env:USERPROFILE\.claude\skills\ai-wrapped"
 ```
 
-## Run
+## Çalıştırma
 
-Start a new Claude Code chat and type:
+Claude Code'da yeni bir sohbet açıp yaz:
 
 ```
-/claude-wrapped
+/ai-wrapped
 ```
 
-Claude scans your history, builds the page, and opens it in your browser. Turn the sound on and tap through. At the end, pick a color and save your card.
+Geçmişin taranır, sayfa oluşturulur ve tarayıcında açılır. Sesi aç, dokunarak ilerle. Sonunda bir renk seçip kartını kaydet.
 
-You can also run it without Claude:
+Claude'suz da çalışır:
 
 ```bash
-node ~/.claude/skills/claude-wrapped/scripts/wrapped.mjs
+node ~/.claude/skills/ai-wrapped/scripts/wrapped.mjs
 ```
 
-Options: `--year 2025`, `--name Alex`, `--chat <export zip>`, `--out <folder>`, `--no-open`.
+Sayfa `~/ai-wrapped/ai-wrapped-<yıl>.html` olarak kaydedilir. Tek bir dosyadır, istediğin zaman yeniden açabilirsin.
 
-The page is saved to `~/claude-wrapped/claude-wrapped-<year>.html`. It's one file, so you can open it again any time.
+### Seçenekler
 
-## Use the Claude app too?
+| Seçenek | Ne yapar |
+|---|---|
+| `--year 2025` | Önceki bir yılı çıkarır |
+| `--name Ayşe` | Kapaktaki adı belirler |
+| `--lang tr` / `--lang en` | Hikâyenin dili. Verilmezse prompt'larının en az %30'u Türkçeyse Türkçe, değilse sistem dili |
+| `--rate 1500 --currency TRY` | Kaldıraç slaytına kendi saatlik ücretini ekler (`TRY`, `USD`, `EUR`; varsayılan `TRY`). Verilmezse hiçbir ücret varsayılmaz |
+| `--chat <zip>` | claude.ai dışa aktarımını ekler (zip, açılmış klasör ya da `conversations.json`) |
+| `--out <klasör>` | Çıktı klasörü |
+| `--no-open` | Tarayıcıyı açmaz |
 
-Your Claude Code history is on your computer, but your Claude app chats live on claude.ai. To add them:
+## Hangi araçlar okunur
 
-1. On claude.ai or Claude Desktop, go to Settings > Privacy and click "Export data". It can't be done from the phone apps.
-2. Anthropic emails you a download link. Download the zip right away, because the link expires after 24 hours.
-3. Run `/claude-wrapped` and tell Claude where the zip is, for example "use my export at ~/Downloads/data-2026-12-01.zip".
+| Araç | Okunan yer |
+|---|---|
+| Claude Code | `~/.claude/projects`, `~/.claude/history.jsonl`, `~/.claude/stats-cache.json` |
+| Codex | `~/.codex/sessions`, `~/.codex/archived_sessions` |
+| Hermes | `~/.hermes/state.db` |
+| Cursor | `state.vscdb` (macOS: `~/Library/Application Support/Cursor/User/globalStorage/`) |
+| Claude uygulaması | Yalnız `--chat` ile verdiğin dışa aktarım dosyası |
 
-You don't need to unzip it. On Team and Enterprise plans an owner may need to allow exports first. If you only use the Claude app, you still run this from Claude Code.
+Kurulu olmayan araç sessizce atlanır. Hermes ve Cursor için Node 22.5+ ya da `sqlite3` komutu gerekir.
 
-The export format isn't published, so if your export reads as zero chats, the script prints what it found. Please open an issue with that output (not your chats).
+Claude uygulamasındaki sohbetlerini eklemek için: claude.ai ya da Claude Desktop'ta Ayarlar > Gizlilik > Verileri dışa aktar. Gelen e-postadaki bağlantı 24 saat geçerli; zip'i indir ve Claude'a yerini söyle ("dışa aktarımım ~/Downloads/data-2026-12-01.zip'te" gibi). Açmana gerek yok.
 
-## Privacy
+## Gizlilik
 
-Everything runs on your computer and nothing is uploaded. The page shows your first prompt of the year, your project folder names, and your longest chat's title. The share card leaves all of those out, so it's safe to post.
+Her şey bilgisayarında çalışır, hiçbir şey yüklenmez. Sayfa açılırken yalnız yazı tipleri Google Fonts'tan indirilir; geçmişinden hiçbir bilgi gitmez. Sayfa yılın ilk prompt'unu, proje klasörü adlarını ve en uzun sohbetinin başlığını gösterir; paylaşım kartında bunların hiçbiri yer almaz.
 
-## Want a full year next time?
+Hikâyenin sonunda isteğe bağlı, anonim bir ülke sıralaması var. Varsayılan olarak kapalıdır; yalnız sen sayfadaki düğmeye kendin tıklarsan birkaç toplam sayı (saat, prompt, gün, seri, token, değer) gönderilir. Adın, prompt'ların, proje adların ve dosya yolların asla gönderilmez. Claude bu gönderimi senin yerine yapmaz.
 
-Claude Code deletes sessions older than 30 days by default. To keep a whole year, add this to `~/.claude/settings.json`:
+## Tam bir yıl için
+
+Claude Code varsayılan olarak 30 günden eski oturumları siler. Bir yılı tam tutmak için `~/.claude/settings.json` dosyasına ekle:
 
 ```json
 { "cleanupPeriodDays": 400 }
 ```
 
-## License
+## Tahminler
 
-MIT. The AIS logo in `assets/` is a trademark of AI Automation Society and isn't covered by the license.
+Saatler duvar saatidir: herhangi bir araç çalışırken ya da sen yazarken geçen süre, 10 dakikadan uzun boşluklar kesilerek. "Ajan saati" ise her oturumun süresini ayrı ayrı toplar; paralel oturumlar ve alt ajanlar üst üste eklenir. Kaldıraç slaytındaki ekip kıyası bir tahmindir (günde 8 saat, saat kaydı olan günler üzerinden) ve para kıyası yalnız kendi girdiğin ücretle yapılır. Değer, liste fiyatlarıyla hesaplanmış bir tahmindir; fiyatı bilinmeyen modeller 0 sayılır. Kimsenin ödediği tutar değildir.
+
+## Geliştirme
+
+```bash
+node --test                                          # testler
+node site/build.mjs                                  # tanıtım sitesini site/dist'e üretir
+node leaderboard/server.mjs --static site/dist       # sıralama servisi + site, yerelde
+```
+
+Ürün adı, bağlantılar ve skill adı `brand.json`'dan gelir. Ad değişirse üç yer birlikte değişmeli: `brand.json` (`slug`), `SKILL.md` başlığındaki `name` ve skill'in kurulduğu klasörün adı.
+
+## Atıf ve lisans
+
+Nate Herk'in [Claude Wrapped](https://github.com/nateherkai/claude-wrapped)'i (MIT) üzerine kurulmuştur. Bu proje de MIT lisanslıdır (`LICENSE`).
+
+Blurn adı ve ikonu (`assets/blurn-icon.png`) Blurn'e aittir ve MIT lisansı kapsamında değildir.
+
+---
+
+## English
+
+**AI Wrapped** is your year with AI, told like Spotify Wrapped. Type `/ai-wrapped` in Claude Code and it turns the history already on your computer (Claude Code, Codex, Hermes, Cursor, plus an optional claude.ai export) into a story in Turkish or English: your hours, top model, biggest day, the receipts, how many hours your agents worked, and an AI personality, with music and a share card at the end.
+
+**Install:** paste this into Claude Code:
+
+```
+Install the skill from https://github.com/witcharon/ai-wrapped into my ~/.claude/skills/ai-wrapped folder, then run /ai-wrapped.
+```
+
+**Run:** `/ai-wrapped`, or `node ~/.claude/skills/ai-wrapped/scripts/wrapped.mjs`. Options: `--year`, `--name`, `--lang tr|en`, `--rate <amount> --currency TRY|USD|EUR`, `--chat <export>`, `--out <dir>`, `--no-open`.
+
+**Privacy:** everything runs locally and nothing is uploaded. The anonymous country ranking at the end is optional and off by default; it only sends a few totals when you click the button yourself.
+
+**Credits:** built on Nate Herk's [Claude Wrapped](https://github.com/nateherkai/claude-wrapped) (MIT). An unofficial fan project, not affiliated with Anthropic, OpenAI, Cursor or Spotify. The Blurn name and icon belong to Blurn and aren't covered by the MIT license.
