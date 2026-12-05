@@ -102,12 +102,10 @@ Saatler duvar saatidir: herhangi bir araç çalışırken ya da sen yazarken ge�
 ```bash
 node --test                                          # testler
 node site/build.mjs                                  # tanıtım sitesini site/dist'e üretir
-node leaderboard/server.mjs --static site/dist       # siteyi yerelde sunar
+python3 -m http.server -d site/dist                  # siteyi yerelde sunar
 ```
 
 Kökteki `Dockerfile` tanıtım sitesini derleyip nginx ile 80 portundan sunan statik bir imaj üretir.
-
-`leaderboard/` isteğe bağlı bir ülke sıralaması servisinin kodudur. Bu sürümde kapalıdır: `brand.json`'da `apiUrl` boş olduğu için hikâyede sıralama slaytı yoktur ve hiçbir yere gönderim yapılmaz. Ayrıntı `leaderboard/README.md`'de.
 
 Ürün adı, bağlantılar ve skill adı `brand.json`'dan gelir. Ad değişirse üç yer birlikte değişmeli: `brand.json` (`slug`), `SKILL.md` başlığındaki `name` ve skill'in kurulduğu klasörün adı.
 

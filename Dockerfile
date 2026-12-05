@@ -1,5 +1,4 @@
 # The promo site as a static image: builds site/dist, then serves it with nginx on port 80.
-# The ranking service is not part of this image (see leaderboard/README.md).
 FROM node:24-alpine AS build
 WORKDIR /src
 COPY . .

@@ -115,3 +115,17 @@ test('no history from any tool: exit code 2', () => {
   assert.equal(r.status, 2);
   assert.equal(r.stdout, '');
 });
+
+test('the story page and the scripts make no network calls; the page loads only Google Fonts', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'assets', 'template.html'), 'utf8');
+  assert.doesNotMatch(page, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|<form|<iframe|<script[^>]+src=/);
+  const hosts = new Set([...page.matchAll(/(?:href|src)="https?:\/\/([^/"]+)/g)].map(m => m[1]));
+  assert.deepEqual([...hosts].sort(), ['fonts.googleapis.com', 'fonts.gstatic.com']);
+
+  for (const dir of ['scripts', path.join('scripts', 'sources')]) {
+    for (const f of fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.mjs'))) {
+      const code = fs.readFileSync(path.join(ROOT, dir, f), 'utf8');
+      assert.doesNotMatch(code, /fetch\(|node:(https?|net|tls|dgram|dns)\b/, f);
+    }
+  }
+});

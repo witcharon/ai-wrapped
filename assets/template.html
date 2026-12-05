@@ -133,25 +133,17 @@ body{display:grid;place-items:center;transition:background .8s ease}
 .paused-ind{position:absolute;inset:0;display:none;place-items:center;z-index:45;pointer-events:none}
 .paused .paused-ind{display:grid}
 .paused-ind span{background:rgba(0,0,0,.55);color:#fff;font:700 3cqw/1 var(--mono);padding:3cqw 5cqw;border-radius:99cqw;letter-spacing:.1em}
-/* forms (leverage rate, ranking): never leak taps or keys to the player */
+/* form (leverage rate): never leak taps or keys to the player */
 .ui{position:relative;z-index:35;user-select:text;-webkit-user-select:text}
 .ui label{cursor:pointer}
 .field{display:flex;gap:1.6cqw;align-items:center}
-.ui input[type=text],.ui input[type=email]{font:700 4cqw/1 var(--display);padding:2.4cqw 3cqw;border-radius:2.4cqw;border:.5cqw solid currentColor;background:rgba(255,255,255,.08);color:inherit;min-width:0;flex:1}
+.ui input[type=text]{font:700 4cqw/1 var(--display);padding:2.4cqw 3cqw;border-radius:2.4cqw;border:.5cqw solid currentColor;background:rgba(255,255,255,.08);color:inherit;min-width:0;flex:1}
 .ui input::placeholder{color:inherit;opacity:.45}
 .seg{display:flex;border:.5cqw solid currentColor;border-radius:2.4cqw;overflow:hidden}
 .seg button{all:unset;cursor:pointer;padding:2.4cqw 3cqw;font:800 4cqw/1 var(--display)}
 .seg button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
 .check{display:flex;gap:2.2cqw;align-items:flex-start;font:600 3.1cqw/1.3 var(--display)}
-.check input{width:4.6cqw;height:4.6cqw;flex:none;accent-color:var(--violet);margin-top:.2cqw;cursor:pointer}
-.btn{all:unset;cursor:pointer;padding:2.4cqw 5.4cqw;border-radius:99cqw;background:var(--ink);color:var(--cream);font-weight:800;font-size:3.9cqw;text-align:center}
-.btn:disabled{opacity:.3;cursor:not-allowed}
-.json{font:500 2.35cqw/1.4 var(--mono);background:rgba(22,20,18,.08);border-radius:2.4cqw;padding:2.4cqw 3cqw;white-space:pre-wrap;word-break:break-all;overflow:auto;max-height:46cqw}
-.linkbtn{all:unset;cursor:pointer;text-decoration:underline;font:600 2.5cqw/1.3 var(--mono)}
-.ui a{color:inherit}
 .box{border-radius:4cqw;padding:4cqw;background:rgba(255,255,255,.1)}
-.scroll{overflow-y:auto;min-height:0;flex:1;margin-right:-3cqw;padding-right:3cqw}
-.note{font:600 3.1cqw/1.35 var(--mono);min-height:4cqw}
 [hidden]{display:none!important}
 button:focus-visible,.ui input:focus-visible,.ui a:focus-visible{outline:.7cqw solid currentColor;outline-offset:.6cqw}
 </style>
@@ -204,7 +196,7 @@ const IS_DEMO = params.has('demo');
 let D = readJSON('wrapped-data');
 if (!D || IS_DEMO) D = DEMO;
 const BRAND = readJSON('brand-data') || { product: 'AI Wrapped', signature: 'Wrapped', presenter: 'Blurn', presenterUrl: 'https://blurn.app', slug: 'ai-wrapped', domain: 'wrapped.blurn.app',
-  siteUrl: 'https://wrapped.blurn.app', repoUrl: '', apiUrl: '', consentVersion: '', upstream: { name: 'Claude Wrapped', author: 'Nate Herk', url: 'https://github.com/nateherkai/claude-wrapped', license: 'MIT' } };
+  siteUrl: 'https://wrapped.blurn.app', repoUrl: '', upstream: { name: 'Claude Wrapped', author: 'Nate Herk', url: 'https://github.com/nateherkai/claude-wrapped', license: 'MIT' } };
 const BLURN_ICON = "__BLURN_ICON__";
 const FREEZE_AT = params.get('slide');
 const MUTED_START = params.has('mute') || !!FREEZE_AT;
@@ -265,7 +257,7 @@ const I18N = {
     sessWord: T.codeSessions === 0 && CH ? 'sohbet' : CH ? 'oturum ve sohbet' : 'oturum',
     cover: { kicker: n => n ? `${n}, karşında:` : 'Karşında:', h1: (y, p) => `${y}<br>${p}`, ring: (p, y) => `${p} ${y} · senin yılın · ${p} ${y} · senin yılın ·`,
       body: 'Bütün oturumların, promptların, gece yarısı denemelerin. Hepsi tek bir hikâyede.', go: 'Başlayalım',
-      note: `Sesi aç, daha güzel. Bu hikâye bu bilgisayardaki geçmişinden üretildi. ${BRAND.apiUrl ? 'Sen açıkça göndermedikçe hiçbir şey' : 'Hiçbir şey'} bu bilgisayardan çıkmaz.` },
+      note: `Sesi aç, daha güzel. Bu hikâye bu bilgisayardaki geçmişinden üretildi. Hiçbir şey bu bilgisayardan çıkmaz.` },
     intro: { h1: y => `${y} senin için dolu dolu geçti.`, h3: 'Sen sordun, o yaptı.<br>Hadi bir geriye bakalım.' },
     first: { kicker: 'Her şey burada başladı', h2: (d, y, partial) => `${d}. ${y} yılındaki ilk promptun${partial ? ' (kayıtların buradan başlıyor)' : ''}:`,
       body: p => `${p ? `<b>${esc(p)}</b> projesinde. ` : ''}Sonrası hep bu tek satırdan çıktı.` },
@@ -330,13 +322,6 @@ const I18N = {
         explorer: ['Gezgin', 'Her yeni şeyi bir kurcalamak lazım.', 'Çoğu insanın yıllarca dokunmadığı kadar projeye uğradın. Merak senin işletim sistemin.'],
         diplomat: ['Nezaket Abidesi', 'Lütfen demeden tek satır yazmazsın.', `Lütfen, teşekkürler, eline sağlık: makineye bile nezaketi elden bırakmıyorsun. ${cap(AI)} bunu not etti.`],
       } },
-    rank: { kicker: 'Türkiye sıralaması · isteğe bağlı', h2: 'Türkiye’de kaçıncısın?', intro: 'Görmek istersen yalnız şu sayıları gönderirsin:',
-      consent: 'Türkiye’deyim ve bu sayıların anonim olarak gönderilmesini onaylıyorum.', send: 'Gönder', sending: 'Gönderiliyor…',
-      top: p => `Türkiye’de ilk ${pctNum(num1(p))}`, early: (n, m) => `İlk ${fmt(n)} katılımcıdan birisin; sıralama ${fmt(m)} kişiye ulaşınca açılır.`,
-      fail: 'Şu an sunucuya ulaşamadık. Hikâyen yerinde; sonra yine deneyebilirsin.', demo: 'Demo modunda gönderim kapalı.',
-      del: 'Gönderdiğim veriyi sil', deleted: 'Silindi. Sunucuda bu kimliğe ait bir şey kalmadı.',
-      mailH: 'Gelecek yıl hatırlatalım mı?', mailLabel: 'E-posta', mailConsent: p => `Gelecek yıl hatırlatma ve ara sıra ${p} haberleri için bana e-posta gönderilmesini onaylıyorum.`,
-      mailSend: 'Kaydet', mailPh: 'ad@ornek.com', mailOk: 'Tamam, listedesin.', mailNote: 'E-postan sıralama sayılarınla ilişkilendirilmez; istediğin zaman sildirebilirsin.', privacy: 'Aydınlatma metni' },
     summary: { save: 'Kaydet', share: 'Paylaş', replay: 'Baştan', alt: 'Özet kartın', swatch: n => `${n} tema`,
       partial: d => `Claude Code geçmişin ${d} tarihinden başlıyor. Claude Code eski oturumları varsayılan olarak 30 gün sonra siler. Gelecek yıl tam bir özet için ~/.claude/settings.json dosyasına "cleanupPeriodDays": 400 ekle.`,
       shareText: (y, p, d) => `${y} ${p} özetim. Seninkini çıkar: ${d}` },
@@ -354,7 +339,7 @@ const I18N = {
     sessWord: T.codeSessions === 0 && CH ? 'chats' : CH ? 'sessions and chats' : 'sessions',
     cover: { kicker: n => n ? `${n}, this is` : 'This is', h1: (y, p) => `Your ${y}<br>${p}`, ring: (p, y) => `${p} ${y} · your year with ${AI} · ${p} ${y} · your year ·`,
       body: `Every session, every prompt, and every late night with ${AI}, wrapped into one story.`, go: "Let's go",
-      note: `Sound on for the full experience. Made from your ${AI} history on this computer. Nothing leaves it${BRAND.apiUrl ? ' unless you explicitly send it' : ''}.` },
+      note: `Sound on for the full experience. Made from your ${AI} history on this computer. Nothing leaves it.` },
     intro: { h1: y => `${y} was a big year for you and ${AI}.`, h3: `You asked. ${AI} built.<br>Let's look back at all of it.` },
     first: { kicker: 'Where it started', h2: (d, y, partial) => `${d}. Your first prompt of ${y}${partial ? ' (as far back as your history goes)' : ''}:`,
       body: p => `${p ? `In <b>${esc(p)}</b>. ` : ''}Everything after this started with that one line.` },
@@ -424,13 +409,6 @@ const I18N = {
         explorer: ['The Explorer', 'A new project every time you blink.', 'You bounced across more projects than most people touch in a career. Curiosity is your operating system.'],
         diplomat: ['The Diplomat', 'Manners, even with machines.', 'You said please and thank you more than almost anyone. When the AI takes over, you are on the safe list.'],
       } },
-    rank: { kicker: 'Turkey ranking · optional', h2: 'Where do you rank in Turkey?', intro: 'If you want to see, you send only these numbers:',
-      consent: "I'm in Turkey and I agree to send these numbers anonymously.", send: 'Send', sending: 'Sending…',
-      top: p => `Top ${num1(p)}% in Turkey`, early: (n, m) => `You're one of the first ${fmt(n)} participants; rankings open once ${fmt(m)} people join.`,
-      fail: "Couldn't reach the server right now. Your story is fine; try again later.", demo: 'Sending is off in demo mode.',
-      del: 'Delete my data', deleted: 'Deleted. Nothing tied to this ID is left on the server.',
-      mailH: 'Want a reminder next year?', mailLabel: 'Email', mailConsent: p => `Email me a reminder next year and occasional news from ${p}.`,
-      mailSend: 'Sign up', mailPh: 'you@example.com', mailOk: "Done, you're on the list.", mailNote: 'Your email is never linked to your ranking numbers; you can have it deleted anytime.', privacy: 'Privacy notice' },
     summary: { save: 'Save image', share: 'Share', replay: 'Replay', alt: 'Your summary card', swatch: n => `${n} theme`,
       partial: d => `Your Claude Code history starts ${d}. Claude Code clears old sessions after 30 days by default. Set "cleanupPeriodDays": 400 in ~/.claude/settings.json for a full Wrapped next year.`,
       shareText: (y, p, d) => `My ${y} ${p}. Make yours at ${d}` },
@@ -945,56 +923,6 @@ const persona = (() => { const p = D.personality || {}; const t = L.persona.type
       ${p.traits.length ? `<div class="traits">${p.traits.slice(0, 4).map((t, i) => `<div class="trait a" style="--d:${2.1 + i*.15}s"><span>${esc(L.persona.traits[t.key] || t.key)}</span><span class="tm"><i style="width:${Math.round(Math.max(.04, Math.min(1, t.value || 0)) * 100)}%"></i></span><span>${pctNum(Math.round(Math.min(1, t.value || 0) * 100))}</span></div>`).join('')}</div>` : ''}
       ${p.runnerUp ? `<div class="small a mt2" style="--d:2.8s;opacity:.9">${esc(L.persona.runner(p.runnerUp))}</div>` : ''}
     </div>` });
-}
-
-// Optional ranking: nothing is sent until the user ticks the box and presses Send
-if (BRAND.apiUrl) {
-  const R = L.rank, ID_KEY = `${BRAND.slug}:id`;
-  const newId = () => crypto.randomUUID ? crypto.randomUUID() : ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
-  const id = store.get(ID_KEY) || newId();
-  const body = { v: 1, id, country: 'TR', year: YEAR, lang: LANG,
-    metrics: Object.fromEntries(Object.entries({ activeHours: T.activeHours, agentHours: T.agentHours, prompts: T.prompts, activeDays: T.activeDays,
-      longestStreak: T.longestStreak, tokens: T.tokens, usd: D.value?.usd }).map(([k, v]) => [k, Math.round(v || 0)])),
-    sources: SOURCES.map(s => s.key), topModel: topModel?.name || null, persona: D.personality?.key || null };
-  const api = (path, data) => fetch(BRAND.apiUrl + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status));
-  add({ id: 'rank', theme: 'cream', dur: 0, energy: 2, html: () => `
-    <div class="content">
-      <div class="kicker a" style="--d:.1s">${R.kicker}</div>
-      <div class="h2 a mt1" style="--d:.2s;font-size:7.6cqw">${R.h2}</div>
-      <div class="ui scroll a mt2" style="--d:.4s">
-        <div class="check" style="display:block">${R.intro}</div>
-        <pre class="json mt1" tabindex="0">${esc(JSON.stringify(body, null, 2).replace(/\n {4,}/g, ' ').replace(/\n {2}([}\]])/g, ' $1'))}</pre>
-        <label class="check mt2"><input type="checkbox" id="rkOk">${R.consent}</label>
-        <div class="field mt2"><button class="btn" id="rkSend" type="button" disabled>${R.send}</button>
-          <button class="linkbtn" id="rkDel" type="button" ${store.get(ID_KEY) ? '' : 'hidden'}>${R.del}</button></div>
-        <div class="note mt1" id="rkOut" aria-live="polite">${IS_DEMO ? R.demo : ''}</div>
-        <div class="box mt1" style="background:rgba(22,20,18,.06)">
-          <div class="h3" style="font-size:5cqw">${R.mailH}</div>
-          <div class="field mt1"><label for="rkMail" class="check">${R.mailLabel}</label><input type="email" id="rkMail" autocomplete="email" placeholder="${R.mailPh}"></div>
-          <label class="check mt1"><input type="checkbox" id="rkMailOk">${esc(R.mailConsent(BRAND.presenter))}</label>
-          <div class="field mt1"><button class="btn" id="rkMailSend" type="button" disabled>${R.mailSend}</button><span class="note" id="rkMailOut" aria-live="polite"></span></div>
-          <div class="foot" style="margin-top:2cqw;opacity:.8">${R.mailNote} <a href="${esc(BRAND.siteUrl)}/gizlilik" target="_blank" rel="noopener">${R.privacy}</a></div>
-        </div>
-      </div>
-    </div>`,
-    enter(el) {
-      const q = s => el.querySelector(s), ok = q('#rkOk'), send = q('#rkSend'), out = q('#rkOut'), del = q('#rkDel');
-      const mail = q('#rkMail'), mailOk = q('#rkMailOk'), mailSend = q('#rkMailSend'), mailOut = q('#rkMailOut');
-      ok.onchange = () => send.disabled = IS_DEMO || !ok.checked;
-      const mailReady = () => mailSend.disabled = IS_DEMO || !mailOk.checked || !mail.checkValidity() || !mail.value;
-      mail.oninput = mailOk.onchange = mailReady;
-      send.onclick = async e => { e.stopPropagation(); send.disabled = true; out.textContent = R.sending;
-        try { const r = await api('/submit', body); store.set(ID_KEY, id); del.hidden = false;
-          const top = r.rank?.activeHours?.topPct;
-          out.innerHTML = top != null ? `<span class="h2" style="display:block;font-family:var(--display)">${esc(R.top(top))}</span>` : esc(R.early(r.n, r.minN)); Music.sparkle(); }
-        catch { out.textContent = R.fail; send.disabled = false; } };
-      del.onclick = async e => { e.stopPropagation();
-        try { await api('/delete', { id }); store.del(ID_KEY); del.hidden = true; send.disabled = !ok.checked; out.textContent = R.deleted; } catch { out.textContent = R.fail; } };
-      mailSend.onclick = async e => { e.stopPropagation(); mailSend.disabled = true;
-        try { await api('/email', { email: mail.value.trim(), consent: true, consentVersion: BRAND.consentVersion, lang: LANG }); mailOut.textContent = R.mailOk; }
-        catch { mailOut.textContent = R.fail; mailReady(); } };
-    } });
 }
 
 // Summary share card

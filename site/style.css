@@ -654,89 +654,6 @@ code {
   color: var(--text-2);
 }
 
-/* Ranking */
-
-.rank {
-  display: grid;
-  gap: 32px;
-  width: 100%;
-}
-
-@media (min-width: 960px) {
-  .rank { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; }
-}
-
-.rankText {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  min-width: 0;
-}
-
-.rankText p {
-  margin: 0;
-  max-width: 520px;
-  color: var(--text-2);
-}
-
-.rankText .badge {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
-  margin-top: 12px;
-  padding: 18px 24px 20px;
-  border-radius: 24px;
-  background: var(--lime);
-  color: var(--ink);
-  transform: rotate(-2deg);
-}
-
-.badge span {
-  font-family: var(--display);
-  font-size: 24px;
-  font-weight: 800;
-}
-
-.badge strong {
-  font-family: var(--display);
-  font-size: 72px;
-  font-weight: 800;
-  font-variation-settings: "wdth" 80;
-  line-height: 0.85;
-}
-
-.badge em {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-style: normal;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.code {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-  margin: 0;
-}
-
-.code pre {
-  margin: 0;
-  padding: 18px 20px;
-  border: 1px solid #2a2b31;
-  border-radius: 20px;
-  background: var(--panel);
-  overflow-x: auto;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text-2);
-}
-
-.code pre code { overflow-wrap: normal; font-size: inherit; }
-
 /* FAQ */
 
 .faq {
@@ -882,12 +799,3 @@ code {
 }
 
 .doc li::marker { color: var(--blue); }
-
-.todo {
-  padding: 1px 6px;
-  border-radius: 6px;
-  background: rgb(255 197 61 / 18%);
-  color: var(--sun);
-  font-family: var(--mono);
-  font-size: 0.85em;
-}

@@ -16,7 +16,6 @@ const LANGS = Object.keys(PATHS);
 const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Geist+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&display=swap';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const todo = s => s.replace(/\[(DOLDURULACAK|TO FILL):[^\]]*\]/g, m => `<mark class="todo">${m}</mark>`);
 const abs = path => brand.siteUrl + path;
 
 const SHAPES = {
@@ -126,7 +125,7 @@ const sectionHead = (id, title, lede) => `<div class="secHead">
 
 function home(lang) {
   const t = copy[lang];
-  const { hero, moments, tools, privacy, ranking, faq } = t;
+  const { hero, moments, tools, privacy, faq } = t;
   const tones = ['orange', 'lime', 'violet', 'pink', 'sky', 'sun'];
   const tileShapes = ['circle', 'star', 'flower', 'ribbon', 'circle', 'star'];
 
@@ -181,21 +180,6 @@ function home(lang) {
   <a class="key" href="${PATHS[lang].privacy}">${esc(privacy.link)}</a>
 </section>
 
-${brand.apiUrl ? `<section class="sec" aria-labelledby="ranking">
-  ${sectionHead('ranking', ranking.title)}
-  <div class="rank">
-    <div class="rankText">
-      ${ranking.body.map(p => `<p>${esc(p)}</p>`).join('\n      ')}
-      <p class="badge"><span>${esc(ranking.badge)}</span><strong>${esc(ranking.badgeValue)}</strong><em>${esc(ranking.sample)}</em></p>
-    </div>
-    <figure class="code">
-      <figcaption class="note">${esc(ranking.codeCaption)}</figcaption>
-      <pre tabindex="0"><code>${esc(`POST ${brand.apiUrl}/submit\n`)}${esc(JSON.stringify(t.submitExample, null, 2))}</code></pre>
-      <p class="note">${esc(ranking.deleteNote)}</p>
-    </figure>
-  </div>
-</section>` : ''}
-
 <section class="sec" aria-labelledby="faq">
   ${sectionHead('faq', faq.title)}
   <div class="faq">
@@ -210,7 +194,7 @@ ${brand.apiUrl ? `<section class="sec" aria-labelledby="ranking">
 
 function privacyPage(lang) {
   const d = copy[lang].privacyDoc;
-  const block = b => Array.isArray(b) ? `<ul>${b.map(li => `<li>${todo(li)}</li>`).join('')}</ul>` : `<p>${todo(b)}</p>`;
+  const block = b => Array.isArray(b) ? `<ul>${b.map(li => `<li>${li}</li>`).join('')}</ul>` : `<p>${b}</p>`;
   const body = `
 <article class="doc">
   <div class="docHead">
