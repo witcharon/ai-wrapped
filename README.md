@@ -45,7 +45,7 @@ Claude Code'da yeni bir sohbet açıp yaz:
 /ai-wrapped
 ```
 
-Geçmişin taranır, sayfa oluşturulur ve tarayıcında açılır. Sesi aç, dokunarak ilerle. Sonunda bir renk seçip kartını kaydet.
+Geçmişin taranır, sayfa oluşturulur ve tarayıcında açılır. Sesi aç, dokunarak ilerle; klavyede ok tuşları ileri geri götürür, boşluk tuşu duraklatıp devam ettirir. Sonunda bir renk seçip kartını kaydet.
 
 Claude'suz da çalışır:
 
@@ -127,7 +127,7 @@ Blurn, Lex Proxima Studios Ltd'nin ürünüdür. Blurn adı ve ikonu (`assets/bl
 Install the skill from https://github.com/witcharon/ai-wrapped into my ~/.claude/skills/ai-wrapped folder, then run /ai-wrapped.
 ```
 
-**Run:** `/ai-wrapped`, or `node ~/.claude/skills/ai-wrapped/scripts/wrapped.mjs`. Options: `--year`, `--name`, `--lang tr|en`, `--rate <amount> --currency TRY|USD|EUR`, `--chat <export>`, `--out <dir>`, `--no-open`.
+**Run:** `/ai-wrapped`, or `node ~/.claude/skills/ai-wrapped/scripts/wrapped.mjs`. Tap through, or use the arrow keys; Space pauses and resumes. Options: `--year`, `--name`, `--lang tr|en`, `--rate <amount> --currency TRY|USD|EUR`, `--chat <export>`, `--out <dir>`, `--no-open`.
 
 **Privacy:** everything runs locally and nothing is uploaded. The page only fetches its fonts from Google Fonts.
 

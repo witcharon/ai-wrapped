@@ -39,7 +39,7 @@ export function content(brand, year) {
           ['Hikâyeni izle', 'Tarayıcında açılır. Sesi aç.'],
         ],
         demoTitle: 'Canlı demo: örnek veriyle hikâye',
-        demoCaption: 'Canlı demo, örnek veriyle. Dokun ya da ok tuşlarını kullan.',
+        demoCaption: 'Canlı demo, örnek veriyle. Dokun ya da ok tuşlarını kullan; boşluk tuşu duraklatır.',
       },
       moments: {
         title: 'Hikâyende neler var',
@@ -153,7 +153,7 @@ export function content(brand, year) {
           ['Watch your story', 'It opens in your browser. Turn the sound on.'],
         ],
         demoTitle: 'Live demo: a story with sample data',
-        demoCaption: 'Live demo with sample data. Tap, or use the arrow keys.',
+        demoCaption: 'Live demo with sample data. Tap, or use the arrow keys; Space pauses.',
       },
       moments: {
         title: 'What is in your story',

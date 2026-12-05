@@ -1090,9 +1090,14 @@ const Player = (() => {
   $('#navPrev').onclick = () => started && prev(); $('#navNext').onclick = () => started ? next() : begin();
   $('#btnPause').onclick = e => { e.stopPropagation(); setPaused(!paused); };
   $('#btnSound').onclick = e => { e.stopPropagation(); Music.toggle(); updateSound(); };
+  // a mouse click must not leave focus on these buttons, or the next Space would press them again instead of pausing
+  document.querySelectorAll('.nav, #btnPause, #btnSound').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
+  // keys: arrows and Enter step, Space pauses and resumes. A focused field, button or link keeps Space and Enter for itself.
   document.addEventListener('keydown', e => {
     if (e.target.closest?.('.ui')) return;
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); started ? next() : begin(); }
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button, a[href], input, textarea, select, [contenteditable]')) return;
+    if (e.key === ' ') { e.preventDefault(); if (!e.repeat) started ? setPaused(!paused) : begin(); }
+    if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); started ? next() : begin(); }
     if (e.key === 'ArrowLeft') started && prev();
     if (e.key === 'p') setPaused(!paused);
     if (e.key === 'm') { Music.toggle(); updateSound(); }
