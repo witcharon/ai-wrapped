@@ -43,6 +43,7 @@ function header(lang, page) {
     <a class="repoLink" href="${brand.repoUrl}">${esc(t.ui.github)}</a>
     <nav class="langSwitch" aria-label="${esc(t.ui.language)}">${switcher}</nav>
   </div>
+  <a class="appLink" href="${brand.appStoreUrl}">${esc(t.ui.getApp)}</a>
 </header>`;
 }
 

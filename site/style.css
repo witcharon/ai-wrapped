@@ -72,6 +72,7 @@ code {
 
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -136,9 +137,33 @@ code {
 }
 
 .repoLink:hover,
+.appLink:hover,
 .product:hover { color: var(--text); }
 
 .wide { display: none; }
+
+/* The app link stays quieter than the copy key: its own line on narrow screens, inline before the key on wide ones. */
+.appLink {
+  display: inline-flex;
+  align-items: center;
+  flex-basis: 100%;
+  min-height: 44px;
+  margin-top: -6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .appLink {
+    order: 1;
+    flex-basis: auto;
+    margin: 0 6px 0 auto;
+    font-size: 15px;
+  }
+  .headerEnd { order: 2; }
+}
 
 @media (min-width: 720px) {
   .product,
